@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:background="#F5F5F5">
+
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:gravity="center_horizontal">
+
+        <!-- Título -->
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Segmentação Semântica"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#1A1A2E"
+                android:layout_marginBottom="4dp"/>
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Oxford-IIIT Pet · UNet · TFLite FP32"
+                android:textSize="13sp"
+                android:textColor="#666666"
+                android:layout_marginBottom="16dp"/>
+
+        <!-- Linha de ImageViews -->
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="2"
+                android:layout_marginBottom="8dp">
+
+            <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:layout_marginEnd="6dp">
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Original"
+                        android:textSize="12sp"
+                        android:textColor="#444444"
+                        android:layout_marginBottom="4dp"/>
+
+                <ImageView
+                        android:id="@+id/imageViewOriginal"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:background="#DEDEDE"
+                        android:contentDescription="Imagem original"
+                        android:scaleType="centerCrop"/>
+            </LinearLayout>
+
+            <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:layout_marginStart="6dp">
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Segmentação"
+                        android:textSize="12sp"
+                        android:textColor="#444444"
+                        android:layout_marginBottom="4dp"/>
+
+                <ImageView
+                        android:id="@+id/imageViewOverlay"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:background="#DEDEDE"
+                        android:contentDescription="Resultado da segmentação"
+                        android:scaleType="centerCrop"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Legenda -->
+        <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
+
+            <View android:layout_width="14dp" android:layout_height="14dp"
+                  android:background="#FF5050" android:layout_marginEnd="4dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                      android:text="Pet  " android:textSize="12sp" android:textColor="#333333"/>
+
+            <View android:layout_width="14dp" android:layout_height="14dp"
+                  android:background="#5078C8" android:layout_marginEnd="4dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                      android:text="Fundo  " android:textSize="12sp" android:textColor="#333333"/>
+
+            <View android:layout_width="14dp" android:layout_height="14dp"
+                  android:background="#FFDC32" android:layout_marginEnd="4dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                      android:text="Borda" android:textSize="12sp" android:textColor="#333333"/>
+        </LinearLayout>
+
+        <!-- Status -->
+        <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Selecione uma imagem para começar."
+                android:textSize="13sp"
+                android:textColor="#555555"
+                android:gravity="center"
+                android:layout_marginBottom="8dp"/>
+
+        <!-- ProgressBar -->
+        <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_marginBottom="8dp"/>
+
+        <!-- Botões -->
+        <Button
+                android:id="@+id/btnSelectImage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📷  Selecionar Imagem"
+                android:textSize="15sp"
+                android:backgroundTint="#1A1A2E"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="8dp"/>
+
+        <Button
+                android:id="@+id/btnRunInference"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="▶  Executar Segmentação"
+                android:textSize="15sp"
+                android:backgroundTint="#0F6E56"
+                android:textColor="#FFFFFF"
+                android:enabled="false"
+                android:layout_marginBottom="12dp"/>
+
+        <!-- Métricas de saída -->
+        <TextView
+                android:id="@+id/tvMetrics"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="13sp"
+                android:textColor="#1A1A2E"
+                android:fontFamily="monospace"
+                android:background="#EFEFEF"
+                android:padding="12dp"
+                android:lineSpacingMultiplier="1.4"
+                android:visibility="visible"/>
+
+    </LinearLayout>
+</ScrollView>
